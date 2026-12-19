@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codelens"
+version = "0.1.0"
+description = "Function-level facts (calls, callers, throws, side effects) for C++ repos. Phase 0: no AI."
+requires-python = ">=3.10"
+dependencies = ["tree-sitter>=0.23", "tree-sitter-cpp>=0.23"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+codelens = "codelens.cli:main"
+
+[tool.setuptools]
+packages = ["codelens"]
+
+[tool.setuptools.package-data]
+codelens = ["*.html"]
